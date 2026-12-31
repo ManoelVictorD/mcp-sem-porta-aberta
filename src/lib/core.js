@@ -70,7 +70,7 @@ export function validarEntrada(e) {
   if (!e || typeof e !== 'object') return ['Entrada ausente.'];
   if (!['stdio', 'http'].includes(e.transporte)) erros.push('Informe o transporte: stdio ou HTTP.');
   if (!['comandos', 'arquivos', 'leitura'].includes(e.ferramentas)) erros.push('Informe o tipo de ferramenta exposta.');
-  if (e.transporte === 'http' && !e.host) erros.push('Informe o endereco de escuta no modo HTTP.');
+  if (e.transporte === 'http' && !e.host) erros.push('Informe o endereço de escuta no modo HTTP.');
   return erros;
 }
 export function hostExposto(host) {
@@ -117,14 +117,14 @@ export function avaliar(e, hoje) {
       ? `Servidor MCP em HTTP escutando em ${e.host}, ferramentas de ${e.ferramentas}, autenticação ${e.autenticacao ? 'ligada' : 'desligada'}. Foi assim que a CVE-2026-81735, CVSS 10.0 e explorada, expos comando e arquivo sem credencial: escuta em todas as interfaces e autenticação opcional.`
       : 'Transporte stdio não abre porta de rede: o cliente fala com o processo local por entrada e saída padrao. E a rota recomendada para servidor MCP local com ferramenta poderosa.');
   r.metricas = [
-    { rotulo: 'Exposição', valor: `${pontos}/100`, contexto: critico ? 'faixa critica' : pontos >= 35 ? 'faixa de atenção' : 'faixa baixa' },
+    { rotulo: 'Exposição', valor: `${pontos}/100`, contexto: critico ? 'faixa crítica' : pontos >= 35 ? 'faixa de atenção' : 'faixa baixa' },
     { rotulo: 'Transporte', valor: e.transporte, contexto: http ? `host ${e.host}` : 'sem porta de rede' },
     { rotulo: 'Autenticação', valor: http ? (e.autenticacao ? 'Ligada' : 'Desligada') : 'Não se aplica', contexto: 'HTTP sem autenticação e o erro da CVE' },
     { rotulo: 'Ferramentas', valor: e.ferramentas, contexto: e.ferramentas === 'comandos' ? 'executa comando: risco máximo' : 'risco conforme o acesso' },
     { rotulo: 'Config colada', valor: config.tamanho ? `${config.tamanho} caracteres` : 'não colada', contexto: config.temAgentInfra ? 'cita pacote UI-TARS' : 'sem pacote UI-TARS citado' },
   ];
   if (exposto) r.sinais.push(sinal('grave', 'Escuta em todas as interfaces', 'Endereco de escuta aberto significa qualquer máquina que alcança a porta pode chamar a ferramenta. Com comando e sem autenticacao, isso e execução remota sem login.', 'cve'));
-  if (http && !e.autenticacao) r.sinais.push(sinal('grave', 'HTTP sem autenticação', 'Autenticação opcional que ninguem liga e o mesmo que não ter autenticacao. Exija credencial, valide a origem e recuse subir sem ela.', 'cve'));
+  if (http && !e.autenticacao) r.sinais.push(sinal('grave', 'HTTP sem autenticação', 'Autenticação opcional que ninguém liga e o mesmo que não ter autenticacao. Exija credencial, valide a origem e recuse subir sem ela.', 'cve'));
   if (loopback) r.sinais.push(sinal('atencao', 'Loopback reduz, não zera', 'Escutar so em 127.0.0.1 tira a rede do caminho, mas página maliciosa pode tentar rebinding de DNS contra servidor local. Valide o cabecalho Host e a origem.', 'rebinding'));
   if (!http) r.sinais.push(sinal('ok', 'Stdio e a rota segura local', 'Sem porta, sem escuta, sem superfície de rede. Para ferramenta de comando ou arquivo na sua máquina, prefira stdio.', 'stdio'));
   if (config.temAgentInfra) r.sinais.push(sinal('grave', 'Pacote UI-TARS na configuração', 'A configuração cita pacotes do UI-TARS. Confira a versao: a correção chegou ao npm em 30/12/2026 nas versões novas; versão antiga em HTTP deve sair do ar hoje.', 'cve'));

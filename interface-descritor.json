@@ -1,0 +1,29 @@
+{
+  "nome": "mcp-sem-porta-aberta",
+  "tipo_interface": "MCP",
+  "secoes": [
+    "cofre-topo",
+    "formulario",
+    "resultado",
+    "salvos",
+    "fontes"
+  ],
+  "header_nav": "marca-centro",
+  "cards": {
+    "geometria": "cartao-cofre",
+    "raio": "14px",
+    "sombra": "suave",
+    "colunas": 3
+  },
+  "tipografia": {
+    "display": "ui-monospace, SFMono-Regular, Menlo, monospace",
+    "corpo": "Liberation Sans",
+    "escala": "1.2"
+  },
+  "espacamento": {
+    "ritmo": "16px",
+    "container": "980px"
+  },
+  "grafico": "score-porta",
+  "rolagem": "rolagem-secoes"
+}

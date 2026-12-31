@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>MCP Sem Porta Aberta - Servidor MCP local sem porta aberta, do jeito que a CVE ensinou</title>
+<meta name="description" content="Auditoria e servidor MCP seguro em stdio, sem porta aberta: detecta HTTP sem autenticação e escuta em todas as interfaces, no padrão da CVE-2026-81735, e exige loopback com credencial quando HTTP for indispensável.">
+<meta name="theme-color" content="#eef2f0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
+<script src="./frame-buster.js"></script>
+<script src="./observabilidade-ui.js"></script>
+<link rel="preload" href="./src/fonts/liberation-sans-regular.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="./src/fonts/liberation-sans-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="./src/styles.css">
+<link rel="stylesheet" href="./elevacao-a11y.css">
+<meta property="og:title" content="MCP Sem Porta Aberta">
+<meta property="og:description" content="Auditoria e servidor MCP seguro em stdio, sem porta aberta: detecta HTTP sem autenticação e escuta em todas as interfaces, no padrão da CVE-2026-81735, e exige loopback com credencial quando HTTP for indispensável.">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "MCP Sem Porta Aberta", "url": "https://manoelvictord.github.io/mcp-sem-porta-aberta/", "description": "Auditoria e servidor MCP seguro em stdio, sem porta aberta: detecta HTTP sem autenticação e escuta em todas as interfaces, no padrão da CVE-2026-81735, e exige loopback com credencial quando HTTP for indispensável.", "inLanguage": "pt-BR", "applicationCategory": "UtilitiesApplication", "operatingSystem": "Web", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "BRL"}}</script>
+</head>
+<body class="layout-cofre">
+<a class="skip-link" href="#conteudo">Pular para o conteúdo</a>
+<header class="topo">
+  <div class="topo-grade">
+    <div class="marca" role="img" aria-label="MCP Sem Porta Aberta: Servidor MCP local sem porta aberta, do jeito que a CVE ensinou">
+      <p class="marca-nome" aria-hidden="true">MCP Sem Porta Aberta</p>
+      <p class="marca-tipo" aria-hidden="true">MCP · lote de 31/12/2026</p>
+    </div>
+    <div class="topo-texto">
+      <p class="kicker">CVE-2026-81735, CVSS 10.0 e explorada · correção no npm em 30/12/2026</p>
+      <h1>Servidor MCP local sem porta aberta, do jeito que a CVE ensinou</h1>
+      <p class="sub">Servidores MCP em HTTP escutando em <strong>todas as interfaces sem autenticação</strong> expuseram comando e arquivo, com exploração registrada. Este repositório audita a sua configuração e entrega um servidor MCP em <strong>stdio</strong>, sem porta, com as travas que faltaram.</p>
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#conferir">Conferir agora</a>
+        <a href="#salvos">Salvos neste aparelho</a>
+        <a href="#fontes">Fontes e datas</a>
+      </nav>
+    </div>
+  </div>
+</header>
+<main id="conteudo" class="coluna">
+  <section id="conferir" class="painel" aria-labelledby="titulo-conferir">
+    <h2 id="titulo-conferir">Conferir com os seus dados</h2>
+    <p class="ajuda">Tudo roda neste aparelho. Nada é enviado, nenhuma conta é pedida e nenhuma senha, CPF ou cartão entra aqui.</p>
+    <form id="form-conferencia" novalidate>
+        <div class="campo"><label for="campo-transporte">Transporte do servidor MCP</label><select id="campo-transporte" name="transporte"><option value="stdio">Stdio, processo local sem porta</option><option value="http">HTTP, com porta de rede</option></select></div>
+        <div class="campo"><label for="campo-host">Endereço de escuta no modo HTTP</label><input id="campo-host" name="host" type="text" autocomplete="off" aria-describedby="ajuda-host"><p class="ajuda" id="ajuda-host">Exemplos: 127.0.0.1, localhost, :: ou 0.0.0.0.</p></div>
+        <div class="campo"><label for="campo-ferramentas">Ferramentas expostas</label><select id="campo-ferramentas" name="ferramentas"><option value="comandos">Comandos do sistema</option><option value="arquivos">Arquivos</option><option value="leitura">Só leitura</option></select></div>
+        <div class="campo campo-check"><label for="campo-autenticacao"><input id="campo-autenticacao" name="autenticacao" type="checkbox"> HTTP exige autenticação</label></div>
+        <div class="campo"><label for="campo-config">Trecho da configuração MCP, sem segredo</label><textarea id="campo-config" name="config" rows="6" maxlength="20000" aria-describedby="ajuda-config"></textarea><p class="ajuda" id="ajuda-config">Apague token e chave antes de colar.</p></div>
+      <div class="acoes-form">
+        <button type="submit" class="botao-principal">Conferir</button>
+        <button type="button" id="botao-exemplo" class="botao-secundario">Ver exemplo</button>
+      </div>
+    </form>
+    <div id="resultado" aria-live="polite"></div>
+  </section>
+  <section id="salvos" class="painel" aria-labelledby="titulo-salvos">
+    <h2 id="titulo-salvos">Salvos neste aparelho</h2>
+    <p id="erro-salvos" class="erro" role="alert" hidden></p>
+    <div id="lista-salvos"></div>
+    <div class="acoes-form">
+      <button type="button" id="exportar" class="botao-secundario">Exportar salvos em JSON</button>
+      <label class="botao-secundario rotulo-importar" for="importar">Importar salvos</label>
+      <input id="importar" type="file" accept="application/json" class="oculto">
+    </div>
+  </section>
+  <section id="fontes" class="painel" aria-labelledby="titulo-fontes">
+    <h2 id="titulo-fontes">Fontes, datas e limites</h2>
+    <ul class="fontes">
+        <li><strong>cve</strong>: VulnCheck e Pluto Security (26 a 28/12/2026): CVE-2026-81735, CVSS 10.0, servidores MCP UI-TARS em HTTP escutando em todas as interfaces sem autenticação, expondo comando e arquivo; exploração registrada e entrada no KEV da VulnCheck em 26/12/2026; correção chegou ao npm em 30/12/2026 (fonte de 30/12/2026).</li>
+        <li><strong>rebinding</strong>: Pluto Security (28/12/2026): mesmo servidor só em localhost pede validação de Host e origem contra rebinding de DNS (fonte de 28/12/2026).</li>
+        <li><strong>stdio</strong>: Recomendação registrada nas fontes de dezembro de 2026: rodar servidor MCP local por stdio, sem porta, ou remover o pacote; HTTP só em loopback e atrás de autenticação (fonte de 30/12/2026).</li>
+    </ul>
+    <p>Dados conferidos em 31/12/2026 e válidos até 31/03/2027. Depois dessa data o teste de frescor do repositório falha de propósito até as fontes serem reconferidas. Ferramenta educativa e local, sem vínculo com órgão público, banco, loja ou plataforma citada.</p>
+  </section>
+</main>
+<footer class="rodape">
+  <p>MCP Sem Porta Aberta · código aberto em <a href="https://github.com/ManoelVictorD/mcp-sem-porta-aberta">github.com/ManoelVictorD/mcp-sem-porta-aberta</a> · grátis, offline e sem cadastro.</p>
+</footer>
+<p id="toast" class="toast" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+# MCP Sem Porta Aberta
+
+> Auditoria e servidor MCP seguro em stdio, sem porta aberta: detecta HTTP sem autenticação e escuta em todas as interfaces, no padrão da CVE-2026-81735, e exige loopback com credencial quando HTTP for indispensável.
+
+## Documentação
+
+- [README.md](https://github.com/ManoelVictorD/mcp-sem-porta-aberta/blob/main/README.md): visão geral, uso e verificação
+- [docs/PRODUTO.md](https://github.com/ManoelVictorD/mcp-sem-porta-aberta/blob/main/docs/PRODUTO.md): dor, recorte e decisão
+- [docs/MATRIZ-TESTES.md](https://github.com/ManoelVictorD/mcp-sem-porta-aberta/blob/main/docs/MATRIZ-TESTES.md): matriz de testes por camada
+- [docs/DESIGN.md](https://github.com/ManoelVictorD/mcp-sem-porta-aberta/blob/main/docs/DESIGN.md): identidade e design
+- [THREAT-MODEL.md](https://github.com/ManoelVictorD/mcp-sem-porta-aberta/blob/main/THREAT-MODEL.md): modelo de ameaças
+- [SECURITY.md](https://github.com/ManoelVictorD/mcp-sem-porta-aberta/blob/main/SECURITY.md): política de segurança
+
+## Código
+
+- [Repositório](https://github.com/ManoelVictorD/mcp-sem-porta-aberta): código, testes e workflows do CI

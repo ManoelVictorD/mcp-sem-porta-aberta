@@ -1,7 +1,7 @@
 /* Identidade própria do MCP Sem Porta Aberta: layout cofre, paleta e
    tipografia próprias, sem paleta Armadaine e sem arquétipo do modelo. */
-@font-face{font-family:'Liberation Sans';src:url('./fonts/liberation-sans-regular.woff2') format('woff2');font-weight:400;font-display:swap}
-@font-face{font-family:'Liberation Sans';src:url('./fonts/liberation-sans-bold.woff2') format('woff2');font-weight:700;font-display:swap}
+@font-face{font-family:'Liberation Sans';src:url('./fonts/liberation-sans-regular.woff2') format('woff2');font-weight:400;font-display:optional}
+@font-face{font-family:'Liberation Sans';src:url('./fonts/liberation-sans-bold.woff2') format('woff2');font-weight:700;font-display:optional}
 @layer base, componentes, utilidades;
 @layer base{
 :root{--fundo:#eef2f0;--superficie:#ffffff;--texto:#14201c;--muted:#43564f;--destaque:#0b6e4f;--destaque-texto:#ffffff;--borda:#c4d4cc;--alerta:#9a4a00;--display:ui-monospace, SFMono-Regular, Menlo, monospace;--raio:14px;--espaco:1rem}
@@ -97,3 +97,11 @@ button,.rotulo-importar{font:inherit;font-weight:700;border-radius:999px;padding
   .sinal, .cartao, .secao { border: 1px solid CanvasText; box-shadow: none; }
   .medidor-barra { background: Highlight; }
 }
+
+/* CLS 2027-01-01: fonte com font-display:optional (preload) nunca troca
+   tarde e desloca nav/main; resultado e salvos reservam a altura do
+   estado vazio que o JS monta na abertura. */
+#resultado{min-height:8.25rem}
+#lista-salvos{min-height:5.7rem}
+@media (max-width:900px){#resultado{min-height:9.75rem}#lista-salvos{min-height:7.25rem}}
+@media (max-width:480px){#resultado{min-height:11.3rem}#lista-salvos{min-height:8.75rem}}

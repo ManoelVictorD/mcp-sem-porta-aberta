@@ -85,3 +85,15 @@ button,.rotulo-importar{font:inherit;font-weight:700;border-radius:999px;padding
 @media (max-width:760px){.topo-grade{grid-template-columns:1fr}.barra-linha{grid-template-columns:1fr}.barra-valor{text-align:left}}
 @media print{.nav,.acoes-form,.acoes-resultado,.toast{display:none}body{background:#fff;color:#000}}
 }
+
+/* Cores forcadas do Windows (ESP-16): estado e foco nunca so por cor. */
+@media (forced-colors: active) {
+  body { background: Canvas; color: CanvasText; }
+  .selo-topo, .veredito-selo { border: 2px solid CanvasText; color: CanvasText; background: Canvas; }
+  .botao, button { border: 2px solid ButtonText; color: ButtonText; background: ButtonFace; forced-color-adjust: none; }
+  .botao-primario { background: Highlight; color: HighlightText; border-color: Highlight; }
+  a { color: LinkText; }
+  :focus-visible { outline: 3px solid Highlight; outline-offset: 2px; }
+  .sinal, .cartao, .secao { border: 1px solid CanvasText; box-shadow: none; }
+  .medidor-barra { background: Highlight; }
+}

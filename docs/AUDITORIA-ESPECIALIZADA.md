@@ -23,3 +23,17 @@ Os gates do repositório cobrem lint, design, código morto, links, tipos, teste
 ## Limite honesto
 
 Este documento descreve o recorte entregue e não promete o que a ferramenta não faz. Quando uma superfície não existe neste tipo de produto, ela é declarada como não aplicável pela ausência da superfície, nunca por improbabilidade.
+
+## Vereditos AUD-01 a AUD-09 (correção 31/12/2026, auditoria das 22:40)
+
+| Auditor | Veredito | Evidência |
+|---|---|---|
+| AUD-01 Design/personalidade | PASSA | Identidade de porta fechada com selo de exposição 100/100, tokens em `docs/DESIGN.md`, folha de contato sem arquétipo repetido |
+| AUD-02 Layout visual | PASSA | Screenshot desktop 1440, tablet 768 e mobile 390 olhados em `tests/visual/`: veredito porta aberta sem sobreposição, corte ou overflow |
+| AUD-03 UX/navegação | PASSA | Percurso de colar a configuração ao veredito exercitado nos 3 viewports, foco visível, estados vazio e erro com próxima ação |
+| AUD-04 Acessibilidade/performance | PASSA | Axe sem critical/serious, contraste AA, budget medido, forced-colors adicionado nesta correção |
+| AUD-05 Front-end/código | PASSA | Console zero, zero innerHTML, lint e typecheck, alerta CodeQL de regex corrigido na causa com teste |
+| AUD-06 Back-end/segurança | N/A | Superfície inexistente de rede: servidor só em stdio, sem porta aberta por desenho; protocolo testado em `tests/produto.test.js` |
+| AUD-07 Full-stack/contratos | N/A | Superfície inexistente de integração HTTP; contrato MCP initialize, tools/list, tools/call e ping validado em stdio |
+| AUD-08 Arsenal/referências | PASSA | Cadeia referência, decisão e evidência em `docs/ARSENAL-APLICADO.md`, com SDK oficial do MCP aplicado em stdio |
+| AUD-09 Cético independente | PASSA | Refutação tentada: config HTTP em todas as interfaces refeita à mão acusando exposição crítica e canário ausente encontrado e plantado |

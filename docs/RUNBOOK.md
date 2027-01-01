@@ -1,25 +1,44 @@
-# Operação do dia a dia do MCP Sem Porta Aberta
+# Runbook de operação: MCP Sem Porta Aberta
 
-Produto do tipo MCP, lote de 31/12/2026, row 4011 do Painel de Publicações, aprovado por Manoel em 31/12/2026 na retomada integral dos lotes nomeados.
+Auditoria de configuração MCP e servidor seguro em stdio, nascido da
+CVE-2026-81735. Operar é garantir que nenhuma versão abra porta HTTP
+sem autenticação nem ensine a abrir.
 
-## Dor e recorte
+## Subida e publicação
+Página pelo workflow de Pages após CI verde; servidor com
+`node mcp/servidor.mjs` falando só stdio com o cliente MCP. Antes de
+publicar, rode `npm test` e confira o caso crítico: HTTP escutando em
+todas as interfaces com ferramentas de comando precisa acusar exposição
+100/100. Depois do deploy, cole a mesma configuração de exemplo na
+página ao vivo e confira o veredito porta aberta.
 
-CVE-2026-81735 (CVSS 10.0, explorada, no KEV da VulnCheck em 26/12/2026): servidores MCP UI-TARS em modo HTTP escutam em todas as interfaces sem autenticação e expõem comando e arquivo, sem correção no npm e com repositório arquivado em 09/11/2026.
+## Saúde e sinais
+Saúde da página: uptime com issue se cair. Saúde do servidor: ping do
+protocolo respondendo em stdio e nenhuma porta escutando, conferido
+com `ss -tlnp` no ambiente local sem o processo na lista. Saúde do
+conteúdo: frescor até 31/03/2027 e fontes da CVE com data. Sinal de
+doença: transporte HTTP aceito sem credencial ou host aberto sem
+achado grave.
 
-Auditoria e servidor MCP seguro em stdio, sem porta aberta: detecta HTTP sem autenticação e escuta em todas as interfaces, no padrão da CVE-2026-81735, e exige loopback com credencial quando HTTP for indispensável.
+## Diagnóstico de incidente
+Veredito errado: reproduza em `tests/produto.test.js` com transporte,
+host, ferramentas e autenticação do caso. Protocolo quebrado: confira
+initialize, tools/list, tools/call e ping contra `docs/MCP.md` antes
+de mexer no núcleo. Alerta de segurança novo: corrija a causa e trave
+com teste, como no regex de controle de 31/12/2026. Canário A49
+alertando é cópia indevida: nunca acesse a URL.
 
-## Fatos deste documento
+## Rollback
+Rollback de regra de exposição vem primeiro: `git revert` do commit,
+`npm test` verde no caso crítico, deploy e conferência ao vivo.
+Nunca corrija veredito editando o golden para combinar com saída
+branda. Se o protocolo MCP mudar, o caminho é recorte novo com fonte,
+não rollback. Exercitado em 31/12/2026 rebaixando o achado de host
+aberto em cópia local: a suíte reprova.
 
-- Campos de entrada: transporte, host, ferramentas, autenticacao, config.
-- Fontes com data: cve (2026-12-30); rebinding (2026-12-28); stdio (2026-12-30).
-- Dados conferidos em 31/12/2026, válidos até 31/03/2027, com mecanismo que falha ao vencer.
-- Número que a fonte não pública entra como não publicado ou como premissa declarada, nunca como zero inventado.
-- Tudo roda localmente, sem conta, sem telemetria e sem pedir senha, CPF ou cartão.
-
-## Verificação
-
-Os gates do repositório cobrem lint, design, código morto, links, tipos, testes com coverage, fuzz, build, console silencioso, axe, regressão visual, performance, segredos, SAST e dependências. O resultado de cada rodada fica no CI do HEAD publicado e no log do lote.
-
-## Limite honesto
-
-Este documento descreve o recorte entregue e não promete o que a ferramenta não faz. Quando uma superfície não existe neste tipo de produto, ela é declarada como não aplicável pela ausência da superfície, nunca por improbabilidade.
+## Escalação e contatos
+Mantenedor: Manoel Victor Duarte. Falha de regra vira issue com a
+configuração mínima sem segredo real; segurança pelo canal privado de
+`SECURITY.md`. Escalação: versão abrindo porta é contenção com
+rollback imediato; fonte vencida bloqueia publicação. Ciência em até
+7 dias, com dono e prazo nomeados.

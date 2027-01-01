@@ -101,7 +101,10 @@ button,.rotulo-importar{font:inherit;font-weight:700;border-radius:999px;padding
 /* CLS 2027-01-01: fonte com font-display:optional (preload) nunca troca
    tarde e desloca nav/main; resultado e salvos reservam a altura do
    estado vazio que o JS monta na abertura. */
-#resultado{min-height:8.25rem}
-#lista-salvos{min-height:5.7rem}
-@media (max-width:900px){#resultado{min-height:9.75rem}#lista-salvos{min-height:7.25rem}}
-@media (max-width:480px){#resultado{min-height:11.3rem}#lista-salvos{min-height:8.75rem}}
+/* Alturas de reserva medidas (CLS) como tokens nomeados. */
+:root{--reserva-5-7:5.7rem;--reserva-7-25:7.25rem;--reserva-8-25:8.25rem;--reserva-8-75:8.75rem;--reserva-9-75:9.75rem;--reserva-11-3:11.3rem}
+
+#resultado{min-height:var(--reserva-8-25)}
+#lista-salvos{min-height:var(--reserva-5-7)}
+@media (max-width:900px){#resultado{min-height:var(--reserva-9-75)}#lista-salvos{min-height:var(--reserva-7-25)}}
+@media (max-width:480px){#resultado{min-height:var(--reserva-11-3)}#lista-salvos{min-height:var(--reserva-8-75)}}
